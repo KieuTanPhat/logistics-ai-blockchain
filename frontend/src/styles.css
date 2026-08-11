@@ -1,0 +1,116 @@
+:root {
+  color: #172026;
+  background: #eef3f1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: #eef3f1;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: auto;
+  min-height: 64px;
+  padding: 12px 24px;
+  color: #f8fafc;
+  background: #172026;
+  gap: 16px;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand-icon {
+  font-size: 24px;
+  color: #2dd4bf;
+}
+
+.content {
+  width: min(1180px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 28px 0 40px;
+}
+
+.auth-grid {
+  align-items: stretch;
+}
+
+.workspace {
+  width: 100%;
+}
+
+.panel {
+  width: 100%;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #d7e0dc;
+  border-radius: 8px;
+}
+
+.panel h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.section-actions {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.compact-form {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5ece9;
+}
+
+.upload-row {
+  margin-bottom: 20px;
+}
+
+.shipment-select {
+  min-width: 220px;
+}
+
+code {
+  color: #0f766e;
+  background: #ecfdf5;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .content {
+    width: min(100vw - 20px, 1180px);
+    padding-top: 16px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+}
+

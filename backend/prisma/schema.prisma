@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  EXPORTER
+  IMPORTER
+  VERIFIER
+}
+
+enum ShipmentStatus {
+  DRAFT
+  PROCESSING
+  VERIFIED
+  REJECTED
+}
+
+enum DocumentType {
+  INVOICE
+  PACKING_LIST
+  BILL_OF_LADING
+  CERTIFICATE_OF_ORIGIN
+}
+
+enum DocumentStatus {
+  UPLOADED
+  HASHED
+  ANALYZED
+  VERIFIED
+  REJECTED
+}
+
+model User {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  passwordHash String
+  fullName     String
+  role         UserRole   @default(EXPORTER)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  shipments    Shipment[]
+}
+
+model Shipment {
+  id           String         @id @default(uuid())
+  shipmentCode String         @unique
+  exporter     String
+  importer     String
+  origin       String
+  destination  String
+  status       ShipmentStatus @default(PROCESSING)
+  createdById  String?
+  createdBy    User?          @relation(fields: [createdById], references: [id])
+  documents    Document[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+model Document {
+  id            String         @id @default(uuid())
+  shipmentId    String
+  shipment      Shipment       @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  documentType  DocumentType
+  fileName      String
+  filePath      String
+  fileSize      Int
+  mimeType      String
+  fileHash      String
+  hashAlgorithm String         @default("SHA256")
+  status        DocumentStatus @default(HASHED)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
